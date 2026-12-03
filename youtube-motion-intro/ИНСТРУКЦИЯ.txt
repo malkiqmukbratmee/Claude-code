@@ -1,0 +1,25 @@
+YOUTUBE MOTION INTRO — инсталиране (Windows или Mac)
+=====================================================
+
+1) Разархивирай youtube-motion-intro.zip (десен бутон -> Extract All / Разархивирай).
+
+2) Сложи папката youtube-motion-intro при скиловете на Claude:
+   Windows:  C:\Users\<твоето име>\.claude\skills\youtube-motion-intro
+   Mac:      ~/.claude/skills/youtube-motion-intro
+   (ако папките .claude\skills ги няма — създай ги)
+
+   Ако фабриката върви в Claude Desktop / claude.ai (Cowork), може и така:
+   Settings -> Capabilities -> Skills -> Upload -> избери zip файла.
+
+3) Отвори Claude на ТАЗИ машина и му напиши:
+
+   "Инсталирай скила youtube-motion-intro: пусни
+    python ~/.claude/skills/youtube-motion-intro/scripts/ymi.py setup
+    и оправи каквото липсва (ffmpeg, Node.js, Python) без да ме питаш.
+    От сега нататък ВСЯКО видео от фабриката започва с интро, направено със
+    скила youtube-motion-intro (първите ~60 сек от войса), а готовото MP4 отива
+    в началото на CapCut таймлайна. Запиши това правило трайно."
+
+Това е. Claude сам ще инсталира нужното (ffmpeg, Node.js, yt-dlp и т.н.).
+Нужен е Google Chrome (обикновено вече го има).
+Сваляне от YouTube става само локално на машината, не от облака.

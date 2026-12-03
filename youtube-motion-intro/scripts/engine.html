@@ -1,0 +1,195 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:AN;src:url(fonts/anton.ttf)}
+@font-face{font-family:RU;src:url(fonts/russo.ttf)}
+@font-face{font-family:OS;font-weight:700;src:url(fonts/oswald700.ttf)}
+@font-face{font-family:PF;font-weight:900;src:url(fonts/pf900.ttf)}
+@font-face{font-family:MR;font-weight:800;src:url(fonts/manrope800.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:#000;transform-origin:0 0}
+.layer{position:absolute;inset:0}
+.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#shot{overflow:hidden}
+/* brick wall */
+.wall{position:absolute;inset:-60px;background-color:#3a2420;
+  background-image:linear-gradient(0deg,rgba(0,0,0,.55) 4px,transparent 4px),linear-gradient(90deg,rgba(0,0,0,.55) 4px,transparent 4px),linear-gradient(90deg,rgba(0,0,0,.55) 4px,transparent 4px);
+  background-size:100% 64px,180px 128px,180px 128px;background-position:0 0,0 0,90px 64px;filter:saturate(.8)}
+.wall:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(255,220,170,.18) 0%,rgba(0,0,0,.78) 70%)}
+.polaroid{position:absolute;background:#f3f1ea;padding:22px 22px 90px;box-shadow:0 30px 60px rgba(0,0,0,.7),0 4px 8px rgba(0,0,0,.5)}
+.polaroid img{display:block;width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(.9)}
+.plate{position:absolute;background:#f5f3ee;color:#151515;font-family:OS;font-weight:700;font-size:64px;letter-spacing:.02em;padding:4px 30px 10px;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.6)}
+.pin{position:absolute;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff6b5b,#a3170c);box-shadow:0 6px 8px rgba(0,0,0,.6)}
+/* tv */
+.tvbox{position:absolute;left:330px;top:120px;width:1260px;height:860px;border-radius:46px;background:linear-gradient(160deg,#6b4325,#3a2212 60%,#2a170b);box-shadow:inset 0 0 0 10px rgba(0,0,0,.35),0 40px 80px rgba(0,0,0,.8)}
+.tvscreen{position:absolute;left:60px;top:60px;width:900px;height:700px;border-radius:70px/60px;overflow:hidden;background:#111;box-shadow:inset 0 0 60px 20px rgba(0,0,0,.9)}
+.tvscreen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.15) saturate(.8)}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,transparent 2px 5px);mix-blend-mode:multiply}
+.tvglass{position:absolute;inset:0;background:radial-gradient(ellipse at 35% 25%,rgba(255,255,255,.16),transparent 45%),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.75) 100%)}
+.tvpanel{position:absolute;left:1000px;top:90px;width:200px;height:640px;border-radius:16px;background:linear-gradient(#2a1a0f,#1b0f07)}
+.knob{position:absolute;left:55px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ddd,#777 60%,#333);box-shadow:0 6px 10px rgba(0,0,0,.6)}
+.grille{position:absolute;left:30px;top:360px;width:140px;height:240px;background:repeating-linear-gradient(0deg,#111 0 6px,#3a2a1e 6px 12px);border-radius:8px}
+/* rec */
+.rec{position:absolute;inset:0;pointer-events:none;color:#fff;font-family:MR;font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,.8)}
+.rec .c{position:absolute;width:90px;height:90px;border:6px solid rgba(255,255,255,.9)}
+.rec .dot{display:inline-block;width:26px;height:26px;border-radius:50%;background:#ff2a2a;margin-left:14px;vertical-align:middle}
+/* torn */
+.side{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(18px) brightness(.55) saturate(.8);transform:scale(1.25)}
+/* laptop */
+.desk{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#1d2a33 0%,#05080b 75%)}
+.digits{position:absolute;inset:0;font-family:MR;font-size:26px;line-height:34px;color:rgba(80,255,170,.18);white-space:pre;overflow:hidden}
+.laptop{position:absolute;left:260px;top:90px;width:1400px;height:900px}
+.lscreen{position:absolute;left:0;top:0;width:1400px;height:820px;border-radius:28px;background:#0b0b0b;padding:34px;box-shadow:0 0 0 3px #333,0 40px 90px rgba(0,0,0,.8)}
+.lscreen .inner{position:absolute;left:34px;top:34px;right:34px;bottom:34px;overflow:hidden;background:#fff}
+.lscreen img{position:absolute;left:0;top:0;width:100%}
+.lbase{position:absolute;left:-90px;top:820px;width:1580px;height:46px;border-radius:0 0 40px 40px;background:linear-gradient(#bfc3c7,#6d7378)}
+/* text */
+.txt{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;transform-origin:50% 50%}
+.big{font-family:AN;font-size:300px;line-height:1;color:#fff;-webkit-text-stroke:14px #000;paint-order:stroke fill;text-shadow:0 18px 40px rgba(0,0,0,.6)}
+.word{font-family:RU;font-size:150px;line-height:1;color:#fff;-webkit-text-stroke:12px #000;paint-order:stroke fill;text-shadow:0 14px 34px rgba(0,0,0,.65);letter-spacing:.02em}
+.red{color:#ff3b30}
+.gold{color:#ffd54a}
+.silver{background:linear-gradient(180deg,#ffffff 0%,#c9ced6 45%,#8d96a3 55%,#eef1f5 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;filter:drop-shadow(0 6px 0 #000) drop-shadow(0 16px 30px rgba(0,0,0,.7))}
+.small{font-family:RU;font-size:64px;color:#fff;-webkit-text-stroke:8px #000;paint-order:stroke fill}
+.stamp{position:absolute;font-family:OS;font-weight:700;font-size:170px;color:#e0261b;border:16px solid #e0261b;border-radius:18px;padding:0 50px;line-height:1.15;filter:url(#rough) drop-shadow(0 8px 14px rgba(0,0,0,.6));white-space:nowrap}
+#flash{background:#fff;opacity:0}
+#grain{opacity:.16;mix-blend-mode:overlay}
+#vig{background:radial-gradient(ellipse at center,rgba(0,0,0,0) 50%,rgba(0,0,0,.65) 100%)}
+#leak{opacity:0;background:radial-gradient(ellipse at 20% 30%,rgba(255,150,60,.85),transparent 55%),radial-gradient(ellipse at 85% 70%,rgba(255,60,90,.6),transparent 50%);mix-blend-mode:screen}
+.filmbars{position:absolute;inset:0;pointer-events:none}
+.filmbars:before,.filmbars:after{content:"";position:absolute;left:0;right:0;height:70px;background:#000 repeating-linear-gradient(90deg,transparent 0 40px,#d9d2c0 40px 70px,transparent 70px 110px) 0 50%/110px 30px repeat-x}
+.filmbars:before{top:0}.filmbars:after{bottom:0}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7"/></filter>
+ <filter id="onlyR"><feColorMatrix values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter>
+ <filter id="onlyGB"><feColorMatrix values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>
+</svg>
+<div id="stage">
+  <div class="layer" id="shot"></div>
+  <div class="layer" id="ovl"></div>
+  <div class="layer" id="leak"></div>
+  <div class="layer" id="grain"></div>
+  <div class="layer" id="vig"></div>
+  <div class="layer" id="flash"></div>
+</div>
+<script>
+const FPS=30, W=1920, H=1080;
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x));
+const eOut=x=>1-Math.pow(1-x,3), eInOut=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eBack=x=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+let SHOTS=[], OVL=[], META={};
+function rnd(seed){let s=seed*9301+49297;return()=>{s=(s*9301+49297)%233280;return s/233280}}
+
+// ---------- media helpers ----------
+function mediaSrc(sh,t){ // still image or frame sequence
+  if(sh.img) return sh.img;
+  const n=Math.max(1,Math.min(sh.nframes,Math.floor((t-sh.t0)*FPS)+1));
+  return `frames/${sh.id}/${String(n).padStart(4,'0')}.jpg`;
+}
+function grade(g){return {dark:'brightness(.82) contrast(1.18) saturate(.9)',bw:'grayscale(1) contrast(1.35) brightness(.9)',
+  warm:'sepia(.25) contrast(1.1) saturate(1.1)',cold:'saturate(.6) contrast(1.2) brightness(.85) hue-rotate(-8deg)',none:'none'}[g||'dark']}
+
+// ---------- shot builders ----------
+function build(sh){
+  const S=$('shot'); const g=grade(sh.grade);
+  let h='';
+  const rgb=sh.rgb?`<img class="full m r" style="filter:url(#onlyR);mix-blend-mode:screen;opacity:.9">`:'';
+  switch(sh.type){
+    case 'full': h=`<div class="layer kb"><img class="full m b" style="filter:${g}${sh.blur?` blur(${sh.blur}px)`:''}">${rgb}</div>${sh.rec?recHTML():''}${sh.film?'<div class="filmbars"></div>':''}`; break;
+    case 'torn': h=`<div class="layer"><img class="side m" ></div><div class="layer kb">${tornHTML(sh)}</div>${sh.rec?recHTML():''}`; break;
+    case 'tv': h=`<div class="layer" style="background:radial-gradient(ellipse at 50% 45%,#2a2a2a,#050505 70%)"></div><div class="tvbox kb"><div class="tvscreen"><img class="m b" style="filter:${g}"><div class="scan"></div><div class="tvglass"></div></div><div class="tvpanel"><div class="knob" style="top:50px"></div><div class="knob" style="top:190px"></div><div class="grille"></div></div></div>`; break;
+    case 'polaroid': h=`<div class="wall"></div><div class="layer kb">${polaroidHTML(sh)}</div>`; break;
+    case 'laptop': h=`<div class="desk"></div><div class="digits">${digits(sh.t0)}</div><div class="layer kb"><div class="laptop"><div class="lscreen"><div class="inner"><img class="m shotimg" style="top:${-(sh.scrollY||0)}px"></div></div><div class="lbase"></div></div></div>`; break;
+    case 'black': h=`<div class="layer" style="background:${sh.bg||'#000'}"></div>`+(sh.img?`<div class="layer kb"><img class="full m b" style="filter:${g};opacity:${sh.op||.35}"></div>`:''); break;
+    case 'timeline': h=timelineHTML(sh); break;
+    case 'mg': h=mgHTML(sh); break;
+    case 'silhouette': h=`<div class="layer" style="background:#000"></div><div class="layer kb"><img class="full m b" style="filter:grayscale(1) brightness(.2) contrast(1.8) blur(9px)"></div><div class="layer" style="background:radial-gradient(ellipse at 50% 35%,rgba(255,255,255,.18),transparent 45%)"></div>`; break;
+  }
+  S.innerHTML=h; S.dataset.id=sh.id;
+  window.__bl=Promise.all([...S.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
+}
+function recHTML(){return `<div class="rec"><div class="c" style="left:70px;top:60px;border-right:0;border-bottom:0"></div><div class="c" style="right:70px;top:60px;border-left:0;border-bottom:0"></div><div class="c" style="left:70px;bottom:60px;border-right:0;border-top:0"></div><div class="c" style="right:70px;bottom:60px;border-left:0;border-top:0"></div>
+ <div style="position:absolute;left:110px;top:95px;font-size:48px">REC<span class="dot recdot"></span></div>
+ <div style="position:absolute;right:110px;top:100px;width:110px;height:46px;border:5px solid #fff;border-radius:6px"><div style="margin:5px;height:26px;width:70%;background:#fff"></div></div>
+ <div style="position:absolute;left:110px;bottom:95px;font-size:40px">3200 K</div><div style="position:absolute;left:0;right:0;bottom:95px;text-align:center;font-size:40px">F 5.6</div><div style="position:absolute;right:110px;bottom:95px;font-size:40px">1080P</div></div>`}
+function tornHTML(sh){
+  const r=rnd(sh.t0*100|0), w=sh.w||820, x0=(W-w)/2;
+  let L=[],R=[]; for(let y=-20;y<=H+20;y+=36){L.push(`${x0+ (r()*26-13)}px ${y}px`);R.push(`${x0+w+(r()*26-13)}px ${y}px`)}
+  const poly=`polygon(${L.join(',')},${R.reverse().join(',')})`;
+  let L2=[],R2=[]; for(let y=-20;y<=H+20;y+=30){L2.push(`${x0-14+(r()*20-10)}px ${y}px`);R2.push(`${x0+w+14+(r()*20-10)}px ${y}px`)}
+  const poly2=`polygon(${L2.join(',')},${R2.reverse().join(',')})`;
+  return `<div class="layer" style="background:#efece4;clip-path:${poly2};box-shadow:0 0 40px #000"></div><div class="layer" style="clip-path:${poly}"><img class="full m b" style="filter:${grade(sh.grade)}"></div>`}
+function polaroidHTML(sh){
+  const w=sh.pw||760,h=sh.ph||640, x=(W-w)/2, y=sh.py||90;
+  return `<div class="polaroid" style="left:${x}px;top:${y}px;width:${w}px;height:${h+112}px;transform:rotate(${sh.rot||-3}deg)"><img class="m" style="height:${h}px"><div class="pin" style="left:${w/2-13}px;top:-10px"></div></div>`+
+   (sh.plate?`<div class="plate pl" style="left:50%;top:${y+h+70}px;transform:translateX(-50%) rotate(${(sh.rot||-3)+2}deg)">${sh.plate}</div>`:'');}
+function digits(seed){const r=rnd(seed*7|0);let s='';for(let i=0;i<40;i++){for(let j=0;j<70;j++)s+=r()<.5?Math.floor(r()*10):' ';s+='\n'}return s}
+function timelineHTML(sh){
+  let h=`<div class="layer" style="background:radial-gradient(ellipse at 50% 50%,#1c1c1c,#000 75%)"></div><svg class="layer" width="1920" height="1080"><line id="tl" x1="260" y1="560" x2="1660" y2="560" stroke="#fff" stroke-width="10" stroke-linecap="round"/></svg>`;
+  (sh.marks||[]).forEach((m,i)=>{h+=`<div class="tlm" data-t="${m.t}" style="position:absolute;left:${m.x-140}px;top:${m.up?330:600}px;width:280px;text-align:center;opacity:0"><div class="small" style="font-size:${m.size||76}px;${m.color?'color:'+m.color:''}">${m.label}</div>${m.sub?`<div style="font-family:MR;font-size:30px;color:#ddd;letter-spacing:.12em;margin-top:8px">${m.sub}</div>`:''}</div><div class="tld" data-t="${m.t}" style="position:absolute;left:${m.x-22}px;top:538px;width:44px;height:44px;border-radius:50%;background:${m.color||'#fff'};border:6px solid #000;opacity:0"></div>`});
+  return h;}
+
+// ---------- per-frame update ----------
+async function render(t){
+  const sh=SHOTS.find(s=>t>=s.t0&&t<s.t1)||SHOTS[SHOTS.length-1];
+  if($('shot').dataset.id!==sh.id) build(sh);
+  const lt=t-sh.t0, d=sh.t1-sh.t0, p=cl(lt/d);
+  // ken burns / punch
+  const kb=sh.kb||[1.0,1.08], ox=sh.kx||[0,0], oy=sh.ky||[0,0];
+  let s=kb[0]+(kb[1]-kb[0])*eInOut(p); if(sh.punch!==false) s*=1+0.12*Math.pow(1-cl(lt/0.22),2);
+  const tx=ox[0]+(ox[1]-ox[0])*eInOut(p), ty=oy[0]+(oy[1]-oy[0])*eInOut(p);
+  let gx=0,gy=0; // glitch jitter on entry
+  if(sh.glitch&&lt<0.16){const r=rnd((t*FPS)|0);gx=(r()-.5)*80;gy=(r()-.5)*20}
+  document.querySelectorAll('#shot .kb').forEach(k=>k.style.transform=`translate(${tx+gx}px,${ty+gy}px) scale(${s})`);
+  // media
+  const src=mediaSrc(sh,t); const imgs=[...document.querySelectorAll('#shot img.m')];
+  const loads=[]; imgs.forEach(im=>{ if(im.getAttribute('src')!==src){im.src=src;loads.push(im.decode().catch(()=>{}))} });
+  const r=document.querySelector('#shot img.r'); if(r){const k=(sh.rgb||8)*(sh.glitch&&lt<0.2?3:1);r.style.transform=`translate(${k}px,0)`}
+  const dot=document.querySelector('.recdot'); if(dot) dot.style.opacity=(Math.floor(t*2)%2)?0.2:1;
+  if(sh.type==='mg') mgUpdate(sh,t);
+  // timeline marks
+  if(sh.type==='timeline'){const L=$('tl'); const k=eOut(cl(lt/0.6)); L.setAttribute('x2',260+1400*k);
+    document.querySelectorAll('.tlm,.tld').forEach(e=>{const t0=+e.dataset.t;const q=cl((t-t0)/0.25);e.style.opacity=q;e.style.transform=`scale(${t<t0?0:0.6+0.4*eBack(q)})`;})}
+  // overlays
+  OVL.forEach(o=>{let e=o.el; const on=t>=o.t0&&t<o.t1; e.style.display=on?'block':'none'; if(!on) return;
+    const q=t-o.t0, pin=cl(q/(o.dur||0.18));
+    let sc=1,op=1,rot=o.rot||0;
+    if(o.anim==='slam'){sc=1.9-0.9*eOut(pin);op=cl(q/0.06)}
+    else if(o.anim==='pop'){sc=0.4+0.6*eBack(pin);op=cl(q/0.06)}
+    else if(o.anim==='type'){const n=Math.round(o.text.length*cl(q/(o.dur||0.4)));e.firstChild.textContent=o.text.slice(0,n)}
+    else if(o.anim==='count'){const v=Math.round(o.from+(o.to-o.from)*eOut(cl(q/(o.dur||0.6))));e.firstChild.textContent=(o.pre||'')+v+(o.suf||'')}
+    if(o.out&&t>o.t1-0.12){op*=cl((o.t1-t)/0.12)}
+    e.style.opacity=op; e.style.transform=`translate(${o.dx||0}px,0) rotate(${rot}deg) scale(${sc})`;});
+  // fx
+  const fl=SHOTS.find(s=>s.flash&&t>=s.t0&&t<s.t0+0.14); $('flash').style.opacity=fl?1-(t-fl.t0)/0.14:0;
+  const lk=SHOTS.find(s=>s.leak&&t>=s.t0&&t<s.t0+0.6); $('leak').style.opacity=lk?Math.sin(Math.PI*(t-lk.t0)/0.6)*.9:0;
+  const sk=OVL.find(o=>o.shake&&t>=o.t0&&t<o.t0+0.25); let shx=0,shy=0; if(sk){const k=1-(t-sk.t0)/0.25;shx=Math.sin(t*190)*22*k;shy=Math.cos(t*150)*16*k}
+  $('shot').style.transform=`translate(${shx}px,${shy}px)`;
+  const gr=rnd((t*FPS)|0); $('grain').style.backgroundPosition=`${gr()*512|0}px ${gr()*512|0}px`;
+  await Promise.all(loads); if(window.__bl) await window.__bl;
+}
+function setup(data,scale){
+  SHOTS=data.shots; META=data.meta||{};
+  $('stage').style.transform=`scale(${scale})`;
+  // grain tile
+  const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');const im=x.createImageData(512,512);
+  for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}
+  x.putImageData(im,0,0); $('grain').style.backgroundImage=`url(${c.toDataURL()})`;
+  OVL=data.overlays; const O=$('ovl');
+  OVL.forEach(o=>{const e=document.createElement('div');
+    if(o.kind==='img'){e.className='txt';e.style.top=(o.y||290)+'px';e.innerHTML=`<span></span><div style="display:inline-block;width:${o.size||420}px;height:${o.size||420}px;border-radius:50%;background:#fff;padding:${(o.size||420)*0.09}px;box-shadow:0 20px 60px rgba(0,0,0,.7)"><img src="${o.src}" style="width:100%;height:100%;object-fit:contain"></div>`}
+    else if(o.kind==='stamp'){e.className='stamp';e.style.left=(o.x||560)+'px';e.style.top=(o.y||430)+'px';e.innerHTML='<span></span>';e.firstChild.textContent=o.text}
+    else {e.className='txt '+(o.cls||'word');e.style.top=(o.y||400)+'px';e.innerHTML='<span></span>';e.firstChild.textContent=o.text||''}
+    if(o.style) e.setAttribute('style',e.getAttribute('style')+';'+o.style);
+    e.style.display='none';O.appendChild(e);o.el=e;});
+  const sfx=[]; SHOTS.forEach(s=>{if(s.flash)sfx.push(['whoosh',s.t0]); else if(s.glitch)sfx.push(['flip',s.t0])});
+  OVL.forEach(o=>{ if(o.kind==='stamp')sfx.push(['stamp',o.t0]); else if(o.anim==='slam')sfx.push(['pop',o.t0]); else if(o.anim==='pop')sfx.push(['tick',o.t0])});
+  window.SFX=sfx;
+}
+window.render=render; window.setup=setup;
+</script>
+<script src="mg.js"></script></body></html>
