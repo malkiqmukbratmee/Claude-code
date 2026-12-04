@@ -1,5 +1,9 @@
-YOUTUBE MOTION INTRO — инсталиране (Windows или Mac)
-=====================================================
+YOUTUBE MOTION INTRO (нов стил) — инсталиране (Windows или Mac)
+================================================================
+
+0) Ако на машината вече има стара версия на скила — изтрий старата папка
+   youtube-motion-intro (C:\Users\<твоето име>\.claude\skills\youtube-motion-intro)
+   и сложи новата на нейно място.
 
 1) Разархивирай youtube-motion-intro.zip (десен бутон -> Extract All / Разархивирай).
 
@@ -9,16 +13,19 @@ YOUTUBE MOTION INTRO — инсталиране (Windows или Mac)
    (ако папките .claude\skills ги няма — създай ги)
 
    Ако фабриката върви в Claude Desktop / claude.ai (Cowork), може и така:
-   Settings -> Capabilities -> Skills -> Upload -> избери zip файла.
+   Settings -> Capabilities -> Skills -> Upload -> избери zip файла
+   (ако там има стар youtube-motion-intro — първо го изтрий).
 
 3) Отвори Claude на ТАЗИ машина и му напиши:
 
-   "Инсталирай скила youtube-motion-intro: пусни
+   "Инсталирай (обнови) скила youtube-motion-intro: пусни
     python ~/.claude/skills/youtube-motion-intro/scripts/ymi.py setup
     и оправи каквото липсва (ffmpeg, Node.js, Python) без да ме питаш.
     От сега нататък ВСЯКО видео от фабриката започва с интро, направено със
-    скила youtube-motion-intro (първите ~60 сек от войса), а готовото MP4 отива
-    в началото на CapCut таймлайна. Запиши това правило трайно."
+    скила youtube-motion-intro (първите 1-2 минути от войса), в новия стил от
+    примера с Ергенът: чисти моушън графики, светли/сини/размазани фонове,
+    ~40% реални видео кадри, минимум текст, без точки в надписите.
+    Готовото MP4 отива в началото на CapCut таймлайна. Запиши това правило трайно."
 
 Това е. Claude сам ще инсталира нужното (ffmpeg, Node.js, yt-dlp и т.н.).
 Нужен е Google Chrome (обикновено вече го има).

@@ -49,8 +49,8 @@ def deno_path():
 
 def fonts():
     d = os.path.join(SKILL, 'assets', 'fonts'); os.makedirs(d, exist_ok=True)
-    fams = {'anton.ttf': 'Anton', 'russo.ttf': 'Russo+One', 'oswald700.ttf': 'Oswald:wght@700',
-            'pf900.ttf': 'Playfair+Display:wght@900', 'manrope800.ttf': 'Manrope:wght@800'}
+    fams = {'plexmono500.ttf': 'IBM+Plex+Mono:wght@500', 'plexmono600.ttf': 'IBM+Plex+Mono:wght@600',
+            'inter700.ttf': 'Inter:wght@700'}
     for fn, fam in fams.items():
         p = os.path.join(d, fn)
         if os.path.exists(p) and os.path.getsize(p) > 1000:
@@ -117,10 +117,9 @@ def where():
 def new(folder):
     for sub in ('img', 'clips', 'frames', 'cs', 'fonts'):
         os.makedirs(os.path.join(folder, sub), exist_ok=True)
-    for f in ('engine.html', 'mg.js'):
-        shutil.copy(os.path.join(SCRIPTS, f), folder)
+    shutil.copy(os.path.join(SCRIPTS, 'engine.html'), folder)
     fd = os.path.join(SKILL, 'assets', 'fonts')
-    if not os.path.exists(os.path.join(fd, 'russo.ttf')):
+    if not os.path.exists(os.path.join(fd, 'plexmono500.ttf')):
         fonts()
     for f in os.listdir(fd):
         shutil.copy(os.path.join(fd, f), os.path.join(folder, 'fonts'))
