@@ -1,0 +1,8 @@
+{
+  "root_data_source": "<id of the 'Ютуб Продукция' data source (collection://...)>",
+  "state": "~/.ytf/notion_state.json",
+  "skip_channels": ["ЕВРО ФУТБОЛ", "Технологии"],
+  "registry_globs": ["~/Desktop/za edit/projects/*/notion*.json", "~/Desktop/za edit/projects/registry*.txt"],
+  "prop_processing": "Обработка",
+  "prop_published": "Публикуване"
+}
