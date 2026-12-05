@@ -1,0 +1,165 @@
+{
+ "_note": "Демо с всички 13 вида сцени. Снимките (img/...) не са в репото: сложи свои или пусни само сцените без снимки.",
+ "out": "demo.mp4",
+ "size": [
+  1920,
+  1080
+ ],
+ "fps": 30,
+ "accent": "#E3242B",
+ "theme": "paper",
+ "scenes": [
+  {
+   "t": 0.0,
+   "type": "chapter",
+   "num": 1,
+   "title": "Пътят към върха",
+   "out": "fade"
+  },
+  {
+   "t": 3.4,
+   "type": "year",
+   "text": "1994",
+   "label": "Лятото на",
+   "sub": "Световното първенство в САЩ"
+  },
+  {
+   "t": 6.6,
+   "type": "photo",
+   "file": "img/football_stadium_night_crowd_0.jpg",
+   "style": "full",
+   "text": "Цяла нация затаи дъх",
+   "highlight": [
+    "нация"
+   ]
+  },
+  {
+   "t": 10.0,
+   "type": "filmstrip",
+   "files": [
+    "img/businessman_portrait_black_and_white_0.jpg",
+    "img/businessman_portrait_black_and_white_1.jpg",
+    "img/football_player_celebrating_0.jpg"
+   ],
+   "labels": [
+    "Собственикът",
+    "Инвеститорът",
+    "Звездата"
+   ],
+   "title": "Тримата"
+  },
+  {
+   "t": 13.6,
+   "type": "photo",
+   "file": "img/football_player_celebrating_1.jpg",
+   "label": "Звездата на отбора",
+   "sub": "23 гола за сезона"
+  },
+  {
+   "t": 16.8,
+   "type": "keyword",
+   "text": "Никой не вярваше",
+   "highlight": [
+    "никой"
+   ],
+   "in": "glitch"
+  },
+  {
+   "t": 19.4,
+   "type": "counter",
+   "value": 780222,
+   "caption": "зрители за една вечер",
+   "style": "pill"
+  },
+  {
+   "t": 22.8,
+   "type": "tv",
+   "file": "img/old_computer_1990s_office_0.jpg",
+   "title": "Първият сайт",
+   "label": "1997 година"
+  },
+  {
+   "t": 26.0,
+   "type": "headline",
+   "text": "Клубът е на ръба на фалита",
+   "highlight": "ФАЛИТА",
+   "source": "Вестник Спорт · 12 март 2003"
+  },
+  {
+   "t": 29.6,
+   "type": "timeline",
+   "points": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017"
+   ],
+   "current": 4,
+   "label": "Февруари"
+  },
+  {
+   "t": 33.0,
+   "type": "icons",
+   "items": [
+    {
+     "glyph": "$",
+     "label": "Пари"
+    },
+    {
+     "glyph": "!",
+     "label": "Скандал"
+    },
+    {
+     "glyph": "%",
+     "label": "Дялове"
+    }
+   ]
+  },
+  {
+   "t": 36.4,
+   "type": "versus",
+   "files": [
+    "img/sports_car_on_road_0.jpg",
+    "img/sports_car_on_road_1.jpg"
+   ],
+   "labels": [
+    "Старият модел",
+    "Новият модел"
+   ]
+  },
+  {
+   "t": 39.6,
+   "type": "counter",
+   "value": 6.6,
+   "prefix": "$",
+   "suffix": " млрд.",
+   "caption": "приходи от реклама",
+   "style": "ring",
+   "ring": 0.72,
+   "theme": "dark"
+  },
+  {
+   "t": 43.0,
+   "type": "quote",
+   "text": "Ако не рискуваш, никога няма да разбереш докъде можеш да стигнеш.",
+   "author": "Президентът на клуба",
+   "file": "img/businessman_portrait_black_and_white_0.jpg"
+  },
+  {
+   "t": 47.0,
+   "type": "keyword",
+   "text": "Всичко се промени",
+   "highlight": [
+    "промени"
+   ],
+   "file": "img/parliament_building_0.jpg"
+  },
+  {
+   "t": 49.6,
+   "type": "subscribe"
+  }
+ ],
+ "voice": "cut.wav",
+ "grain": 5
+}
