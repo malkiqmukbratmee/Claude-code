@@ -326,7 +326,7 @@ function setup(data,scale){
   const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');const im=x.createImageData(512,512);
   for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}
   x.putImageData(im,0,0); $('grain').style.backgroundImage=`url(${c.toDataURL()})`;
-  const sfx=[]; SHOTS.forEach((s,i)=>{ if(i) sfx.push(['flip',s.t0]); (s.els||[]).forEach(e=>{
+  const sfx=[]; SHOTS.forEach((s,i)=>{ (s.els||[]).forEach(e=>{   // no whoosh/flip on cuts (user rule)
     if(e.k==='label'||e.k==='title'||e.k==='hand') sfx.push(['tick',e.t]);
     if(e.k==='photo'||e.k==='badge'||e.k==='stamp'||e.k==='post') sfx.push(['pop',e.t]);
     if(e.k==='chat') (e.msgs||[]).forEach(m=>sfx.push(['pop',m.t]));

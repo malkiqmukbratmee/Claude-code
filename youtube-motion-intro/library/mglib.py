@@ -326,22 +326,27 @@ def T20_number(id, t0, t1, value, pre='', suf='', label=None, frm=0, dec=0, at=N
 
 
 def T21_timeline(id, t0, t1, items, at=None, lens_at=None):
-    """Light timeline the camera travels along: [(year, img or None, name or None)]. lens_at = magnifier pass at the end."""
+    """Light timeline: [(year, img or None, name or None)]. Without lens the camera travels along it;
+    with lens_at the whole line fits on screen and a magnifier passes over the photos ("look closer...")."""
     n = len(items)
     b = _beats(t0, t1, n, at, lead=0.2, tail=0.8)
-    step, AY = 820, 700
-    X = [500 + i * step for i in range(n)]
-    els = [LN(t0, [[150, AY], [X[-1] + 500, AY]], dur=1.2, wd=4)]
+    AY = 700
+    if lens_at:
+        step = min(820, 1400 / max(1, n - 1))
+        X = [960 - step * (n - 1) / 2 + i * step for i in range(n)]
+    else:
+        step = 820
+        X = [500 + i * step for i in range(n)]
+    els = [LN(t0, [[X[0] - 350, AY], [X[-1] + 350, AY]], dur=1.2, wd=4)]
     for (yr, img, name), x, bt in zip(items, X, b):
         els += [ND(bt, x, AY, s=40), L(bt + 0.1, x, AY + 62, yr, style='plain', size=32)]
         if img: els.append(PH(bt + 0.15, x, 445, 250, 315, img))
         if name: els.append(L(bt + 0.4, x, 640, name, size=30))
-    cam = [[t0, X[0] + 200, 540, 1.12]] + [[bt + 0.1, x + 150, 530, 1.12] for x, bt in zip(X[1:], b[1:])]
     if lens_at:
-        els.append(dict(k='lens', t=lens_at, r=230, path=[[lens_at + i * 0.7, x, 445] for i, x in enumerate(X)], out=lens_at + 0.7 * n + 0.3))
-        cam += [[lens_at - 0.2, (X[0] + X[-1]) / 2, 540, min(1.0, 1500 / (X[-1] - X[0] + 600))], [t1, (X[0] + X[-1]) / 2, 540, min(1.0, 1500 / (X[-1] - X[0] + 600)) * 1.03]]
+        els.append(dict(k='lens', t=lens_at, r=190, path=[[lens_at + i * 0.7, x, 445] for i, x in enumerate(X)], out=lens_at + 0.7 * n + 0.3))
+        cam = [[t0, 960, 540, 1.08], [t1, 960, 540, 1.0]]
     else:
-        cam.append([t1, X[-1], 520, 1.16])
+        cam = [[t0, X[0] + 200, 540, 1.12]] + [[bt + 0.1, x + 150, 530, 1.12] for x, bt in zip(X[1:], b[1:])] + [[t1, X[-1], 520, 1.16]]
     return [scene(id, t0, t1, els, theme='light', cam=cam)]
 
 
