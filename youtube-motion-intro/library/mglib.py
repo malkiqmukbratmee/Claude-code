@@ -442,6 +442,133 @@ def T30_chapter(id, t0, t1, num, title, at=None, theme='blue', bgimg=None, src=N
     return [scene(id, t0, t1, els, theme=theme, cam=[[t0, 960, 540, 1.0], [t1, 960, 540, 1.05]], **k)]
 
 
+
+# =========================== G. CINEMATIC FLOW (idea from MagnatesMedia - Edison intro, no AI people) ===========================
+# The idea: one unbroken story with no hard cuts. A real clip turns out to be a picture in a frame (camera pulls back),
+# one word builds letter by letter INSIDE the scene, the mood changes by colour (cold -> warm) through a slow dip to black,
+# a visual metaphor of the sentence falls and its closest piece wipes to the next scene, a pile of real proof arrives
+# faster and faster, and light particles gather around the main thing. Calm: no flashes, no whooshes.
+
+GRADES = {
+    'cold':  dict(filter='saturate(.7) brightness(.8) contrast(1.1)', tint=dict(c='#1d7488', o=.6)),
+    'warm':  dict(filter='saturate(.95) brightness(.95) contrast(1.05)', tint=dict(c='#e08a2c', o=.45)),
+    'rose':  dict(filter='saturate(.9) brightness(.85) contrast(1.06)', tint=dict(c='#b0283c', o=.35)),
+    'none':  dict(filter=None, tint=None),
+}
+
+
+def _grade(g):
+    g = GRADES[g or 'none']
+    return ({'tint': g['tint']} if g['tint'] else {}), g['filter']
+
+
+def T31_frame_pullback(id, t0, t1, src, ss, crop=None, word=None, word_at=None, pull_at=None, pull_dur=1.5,
+                       frame='wood', theme='den', grade='cold', w=1000, h=562, x=960, y=540, rot=0, els=None, cam=None,
+                       word_size=86, fin=0, fout=0):
+    """Real clip full screen -> camera pulls back and it is a picture in a frame (wood / tv / card) in a dark room.
+    Optional ONE word built letter by letter inside the clip (moves and shrinks with it) - the big text of the minute.
+    els = extra elements in the room (e.g. a second frame further right); cam = camera after the pull-back (keep it
+    still until pull_at + pull_dur)."""
+    k, filt = _grade(grade)
+    pa = pull_at if pull_at is not None else t0 + 1.2
+    ins = dict(x=x, y=y, w=w, h=h, frame=frame, rot=rot, dur=pull_dur, at=pa, **{'from': 'full'})
+    if filt: ins['filter'] = filt
+    E = []
+    if word:
+        E.append(dict(k='letters', t=word_at if word_at is not None else t0 + 0.1, x=w / 2, y=h / 2, text=word,
+                      size=word_size, inbox=True, stg=0.07))
+    E += els or []
+    if fin: k['fin'] = fin
+    if fout: k['fout'] = fout
+    return [scene(id, t0, t1, E, theme=theme, src=src, ss=ss, crop=crop, inset=ins,
+                  cam=cam or [[t0, 960, 540, 1.0], [t1, 960, 540, 1.0]], **k)]
+
+
+def T32_postcard_map(id, t0, t1, src, ss, map_key, pin, place, tag=None, crop=None, pull_at=None, at=None,
+                     grade='warm', theme='sunset', card=(1150, 420, 620, 349), fin=0.5):
+    """Same pull-back motif, second time: the clip shrinks into a postcard lying on the map, a line to the pin, place name."""
+    b = _beats(t0, t1, 2, at, lead=0.4)
+    k, filt = _grade(grade)
+    cx, cy, cw, ch = card
+    pa = pull_at if pull_at is not None else (t0 + t1) / 2
+    ins = dict(x=cx, y=cy, w=cw, h=ch, frame='card', rot=-4, dur=1.2, at=pa, **{'from': 'full'})
+    if filt: ins['filter'] = filt
+    px, py = pin
+    E = [dict(k='map', t=t0, map=map_key, land='rgba(255,244,228,.55)'),
+         dict(k='pin', t=pa + 1.0, x=px, y=py),
+         LN(pa + 1.0, d=curve((cx - cw / 2 + 40, cy + ch / 2), (px + 20, py - 20), 0.2), wd=4, rough=True, color='#3a2a1c'),
+         L(max(b[1], pa + 1.3), px, py + 80, place, size=LBL)]
+    if tag:
+        E.append(dict(k='label', t=b[0], x=24, y=ch - 30, text=tag, style='tag', size=14, anchor='l', cps=40, inbox=True, out=pa))
+    if fin: k['fin'] = fin
+    return [scene(id, t0, t1, E, theme=theme, src=src, ss=ss, crop=crop, inset=ins,
+                  cam=[[t0, 960, 540, 1.0], [pa + 1.2, 960, 540, 1.0], [t1, 900, 560, 1.06]], **k)]
+
+
+def T33_fall_wipe(id, t0, t1, n=22, kind='rose', label=None, label_at=None, wipe_at=None, before=None, theme='ember',
+                  src=None, ss=None, crop=None, bgimg=None, grade='rose', fall_at=None, seed=7):
+    """Visual metaphor of the sentence falls (roses / petals - drawn, not AI). The closest one grows over the camera
+    and becomes the cut into the next shot (start the next template with wipe_in=True).
+    before = elements shown first in the same scene (e.g. a person photo that fades out when the fall starts)."""
+    k, _ = _grade(grade)
+    fa = fall_at if fall_at is not None else t0
+    wa = wipe_at if wipe_at is not None else t1 - 0.55
+    E = list(before or [])
+    E.append(dict(k='fall', t=fa, n=n, kind=kind, seed=seed, spread=1.0, speed=560, hud=True))
+    if label:
+        E.append(L(label_at if label_at is not None else fa + 0.3, 960, 540, label, size=44, hud=True, out=wa))
+    E.append(dict(k='rosewipe', t=wa, dur=t1 - wa, x=1300, y=300, s=0.04, hud=True))
+    if src: k.update(src=src, ss=ss, crop=crop)
+    if bgimg: k['bgimg'] = bgimg
+    return [scene(id, t0, t1, E, theme=theme, cam=[[t0, 960, 540, 1.04], [t1, 960, 540, 1.0]], **k)]
+
+
+def WIPE_IN(t0, dur=0.6):
+    """first element of the shot after T33: the covering rose flies away and reveals the new shot."""
+    return dict(k='rosewipe', t=t0, dur=dur, dir='out', x2=-300, y2=-250, s=0.05, hud=True)
+
+
+def T34_proof_stack(id, t0, t1, imgs, at=None, label=None, label_at=None, role=None, role_at=None, theme='ember',
+                    grade=None, w=600, h=760, x=960, y=500, wipe_in=False, bokeh=True, accel=0.72, out=None):
+    """Pile of real proof (photos / covers / headlines / documents) - each one turns in like a page, every next one
+    comes faster (accel = ratio between gaps). Older ones darken under the new one. Label + role at the end."""
+    n = len(imgs)
+    if at:
+        T = list(at)
+    else:
+        g = [accel ** i for i in range(n - 1)]
+        span = (t1 - 0.9) - (t0 + 0.1)
+        T = [t0 + 0.1]
+        for gi in g:
+            T.append(round(T[-1] + span * gi / sum(g), 3))
+    k = {}
+    if grade:
+        k.update(_grade(grade)[0])
+    E = [WIPE_IN(t0)] if wipe_in else []
+    if bokeh:
+        E.insert(0, dict(k='bokeh', t=t0, n=34, seed=11))
+    E.append(dict(k='stack', t=t0, x=x, y=y, w=w, h=h, items=[dict(src=s, t=t) for s, t in zip(imgs, T)], out=out))
+    if label:
+        E.append(L(label_at if label_at is not None else T[0] + 0.5, x, y + h / 2 + 70, label, size=NAME))
+    if role:
+        E.append(L(role_at if role_at is not None else T[-1] + 0.2, x, y + h / 2 + 128, role, style='plain', size=28))
+    return [scene(id, t0, t1, E, theme=theme, cam=[[t0, 960, 540, 1.0], [t1, 960, 540, 1.07]], **k)]
+
+
+def T35_gather(id, t0, t1, img, name, role=None, at=None, theme='ember', grade=None, prev=None, w=420, h=525):
+    """Ending beat: warm light particles drift, then gather around the main person / object (the 'theme' moment).
+    prev = image of the previous person that slides out to the left (continuity, no cut feeling)."""
+    b = _beats(t0, t1, 3 if role else 2, at, lead=0.15)
+    k = _grade(grade)[0] if grade else {}
+    E = [dict(k='bokeh', t=t0, n=46, seed=21, gather=dict(t=b[0], dur=1.3, x=1180, y=500, r=330, ry=0.85))]
+    if prev:
+        E.append(dict(k='photo', t=t0, x=620, y=500, w=w * 0.8, h=h * 0.8, src=prev, frame='card', rot=-3, rv=0.01, out=b[0] + 0.6))
+    E += [PH(b[0], 1180, 500, w, h, img, frame='card', rot=2, pop=True), L(b[1], 1180, 500 + h / 2 + 70, name, size=NAME)]
+    if role:
+        E.append(L(b[2], 1180, 500 + h / 2 + 128, role, style='plain', size=28))
+    return [scene(id, t0, t1, E, theme=theme, cam=[[t0, 900, 540, 1.0], [t1, 1100, 530, 1.08]], **k)]
+
+
 # =========================== save ===========================
 
 def save(shots, duration, maps=None, path='shots.json'):
@@ -458,7 +585,7 @@ def save(shots, duration, maps=None, path='shots.json'):
         for e in s.get('els', []):
             for key in ('text', 'name'):
                 assert '·' not in str(e.get(key, '')) and '•' not in str(e.get(key, '')), f"{s['id']}: no separator dots"
-            if e.get('k') in ('title', 'word'): big += 1
+            if e.get('k') in ('title', 'word', 'letters'): big += 1
     mins = max(1.0, duration / 60)
     if big > math.ceil(mins) + 1:
         print(f'WARNING: {big} big texts in {duration:.0f} s - the rule is about one per minute')
