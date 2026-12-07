@@ -547,12 +547,12 @@ def T34_proof_stack(id, t0, t1, imgs, at=None, label=None, label_at=None, role=N
     E = [WIPE_IN(t0)] if wipe_in else []
     if bokeh:
         E.insert(0, dict(k='bokeh', t=t0, n=34, seed=11))
-    E.append(dict(k='stack', t=t0, x=x, y=y, w=w, h=h, items=[dict(src=s, t=t) for s, t in zip(imgs, T)], out=out))
+    E.append(dict(k='stack', t=t0, x=x, y=y, w=w, h=h, items=[dict(src=s, t=t) for s, t in zip(imgs, T)], out=out, settle=True))
     if label:
         E.append(L(label_at if label_at is not None else T[0] + 0.5, x, y + h / 2 + 70, label, size=NAME))
     if role:
         E.append(L(role_at if role_at is not None else T[-1] + 0.2, x, y + h / 2 + 128, role, style='plain', size=28))
-    return [scene(id, t0, t1, E, theme=theme, cam=[[t0, 960, 540, 1.0], [t1, 960, 540, 1.07]], **k)]
+    return [scene(id, t0, t1, E, theme=theme, cam=[[t0, 960, 540, 1.06], [t1, 960, 540, 1.0]], **k)]
 
 
 def T35_gather(id, t0, t1, img, name, role=None, at=None, theme='ember', grade=None, prev=None, w=420, h=525, shift=620):

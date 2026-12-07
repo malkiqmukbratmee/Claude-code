@@ -234,7 +234,7 @@ function mk(e,i,theme,sty){
       d.style.opacity=1; d.innerHTML=h; break; }
     case 'rosewipe': d.innerHTML=`<svg viewBox="-50 -50 100 100" width="3000" height="3000" style="position:absolute;left:-1500px;top:-1500px;overflow:visible">${ROSE}</svg>`; d.style.opacity=1; d.style.width=d.style.height='0px'; break;
     case 'stack': { const R=rnd(e.seed||3); let h=''; e._r=[];
-      e.items.forEach((it,j)=>{ e._r.push([(R()-.5)*(e.jit||9), (R()-.5)*60, (R()-.5)*40]); h+=`<div class="stk" data-j="${j}" style="width:${e.w}px;height:${e.h}px;left:${-e.w/2-14}px;top:${-e.h/2-14}px;opacity:0;box-sizing:content-box"><img src="${it.src}"></div>`; });
+      e.items.forEach((it,j)=>{ const rr=[(R()-.5)*(e.jit||9), (R()-.5)*60, (R()-.5)*40]; e._r.push(e.settle&&j===e.items.length-1?[0,0,0]:rr); h+=`<div class="stk" data-j="${j}" style="width:${e.w}px;height:${e.h}px;left:${-e.w/2-14}px;top:${-e.h/2-14}px;opacity:0;box-sizing:content-box"><img src="${it.src}"></div>`; });
       d.style.opacity=1; d.style.width=d.style.height='0px'; d.innerHTML=h; break; }
     case 'bokeh': { const R=rnd(e.seed||5), cols=e.cols||['#ffb35c','#ff8a3d','#ffd79a','#f2c07a']; let h=''; e._p=[];
       for(let j=0;j<(e.n||40);j++){ const r=8+R()*(e.rmax||46), c=cols[j%cols.length], o=0.18+R()*0.4;
