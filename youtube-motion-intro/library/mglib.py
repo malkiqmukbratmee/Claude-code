@@ -494,7 +494,7 @@ def T32_postcard_map(id, t0, t1, src, ss, map_key, pin, place, tag=None, crop=No
     ins = dict(x=cx, y=cy, w=cw, h=ch, frame='card', rot=-4, dur=1.2, at=pa, **{'from': 'full'})
     if filt: ins['filter'] = filt
     px, py = pin
-    E = [dict(k='map', t=t0, map=map_key, land='rgba(255,244,228,.55)'),
+    E = [dict(k='map', t=t0, map=map_key, land='rgba(255,244,228,.55)', under=True),
          dict(k='pin', t=pa + 1.0, x=px, y=py),
          LN(pa + 1.0, d=curve((cx - cw / 2 + 40, cy + ch / 2), (px + 20, py - 20), 0.2), wd=4, rough=True, color='#3a2a1c'),
          L(max(b[1], pa + 1.3), px, py + 80, place, size=LBL)]
@@ -506,7 +506,7 @@ def T32_postcard_map(id, t0, t1, src, ss, map_key, pin, place, tag=None, crop=No
 
 
 def T33_fall_wipe(id, t0, t1, n=22, kind='rose', label=None, label_at=None, wipe_at=None, before=None, theme='ember',
-                  src=None, ss=None, crop=None, bgimg=None, grade='rose', fall_at=None, seed=7):
+                  src=None, ss=None, crop=None, bgimg=None, grade='rose', fall_at=None, seed=7, speed=760):
     """Visual metaphor of the sentence falls (roses / petals - drawn, not AI). The closest one grows over the camera
     and becomes the cut into the next shot (start the next template with wipe_in=True).
     before = elements shown first in the same scene (e.g. a person photo that fades out when the fall starts)."""
@@ -514,7 +514,7 @@ def T33_fall_wipe(id, t0, t1, n=22, kind='rose', label=None, label_at=None, wipe
     fa = fall_at if fall_at is not None else t0
     wa = wipe_at if wipe_at is not None else t1 - 0.55
     E = list(before or [])
-    E.append(dict(k='fall', t=fa, n=n, kind=kind, seed=seed, spread=1.0, speed=560, hud=True))
+    E.append(dict(k='fall', t=fa, n=n, kind=kind, seed=seed, spread=0.6, speed=speed, hud=True))
     if label:
         E.append(L(label_at if label_at is not None else fa + 0.3, 960, 540, label, size=44, hud=True, out=wa))
     E.append(dict(k='rosewipe', t=wa, dur=t1 - wa, x=1300, y=300, s=0.04, hud=True))
@@ -555,18 +555,21 @@ def T34_proof_stack(id, t0, t1, imgs, at=None, label=None, label_at=None, role=N
     return [scene(id, t0, t1, E, theme=theme, cam=[[t0, 960, 540, 1.0], [t1, 960, 540, 1.07]], **k)]
 
 
-def T35_gather(id, t0, t1, img, name, role=None, at=None, theme='ember', grade=None, prev=None, w=420, h=525):
+def T35_gather(id, t0, t1, img, name, role=None, at=None, theme='ember', grade=None, prev=None, w=420, h=525, shift=620):
     """Ending beat: warm light particles drift, then gather around the main person / object (the 'theme' moment).
-    prev = image of the previous person that slides out to the left (continuity, no cut feeling)."""
+    prev = dict(src, x, y, w, h) - the card left on screen by the previous shot, drawn at the same place, so the camera
+    simply travels right from it to the new person (continuity, no cut feeling)."""
     b = _beats(t0, t1, 3 if role else 2, at, lead=0.15)
     k = _grade(grade)[0] if grade else {}
-    E = [dict(k='bokeh', t=t0, n=46, seed=21, gather=dict(t=b[0], dur=1.3, x=1180, y=500, r=330, ry=0.85))]
+    px, py = 960 + shift, 490
+    E = [dict(k='bokeh', t=t0, n=46, seed=21, gather=dict(t=b[0], dur=1.3, x=px, y=py, r=330, ry=0.85))]
     if prev:
-        E.append(dict(k='photo', t=t0, x=620, y=500, w=w * 0.8, h=h * 0.8, src=prev, frame='card', rot=-3, rv=0.01, out=b[0] + 0.6))
-    E += [PH(b[0], 1180, 500, w, h, img, frame='card', rot=2, pop=True), L(b[1], 1180, 500 + h / 2 + 70, name, size=NAME)]
+        E.append(dict(k='photo', t=t0, x=prev.get('x', 960), y=prev.get('y', 470), w=prev['w'], h=prev['h'], src=prev['src'],
+                      frame='card', rv=0.01, fade=0.01, gray=b[0]))
+    E += [PH(b[0], px, py, w, h, img, frame='card', rot=2, pop=True), L(b[1], px, py + h / 2 + 70, name, size=NAME)]
     if role:
-        E.append(L(b[2], 1180, 500 + h / 2 + 128, role, style='plain', size=28))
-    return [scene(id, t0, t1, E, theme=theme, cam=[[t0, 900, 540, 1.0], [t1, 1100, 530, 1.08]], **k)]
+        E.append(L(b[2], px, py + h / 2 + 128, role, style='plain', size=28))
+    return [scene(id, t0, t1, E, theme=theme, cam=[[t0, 960, 540, 1.0], [b[0] + 0.5, px - 80, 540, 1.0], [t1, px - 60, 530, 1.05]], **k)]
 
 
 # =========================== save ===========================

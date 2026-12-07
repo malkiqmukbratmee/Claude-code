@@ -176,7 +176,7 @@ function build(sh){
     im.style.filter=sh.filter||'brightness(.92) contrast(1.06) saturate(.92)';
     bg.appendChild(im);
   }
-  (sh.els||[]).forEach((e,i)=>{ const d=mk(e,i,theme,sty); if(d){ (e.inbox&&$('inset')?$('inset'):(e.hud||sh.type==='clip'?H:W)).appendChild(d); ELS.push([e,d]); } });
+  (sh.els||[]).forEach((e,i)=>{ const d=mk(e,i,theme,sty); if(d){ if(e.under&&$('inset')) W.insertBefore(d,$('inset')); else (e.inbox&&$('inset')?$('inset'):(e.hud||sh.type==='clip'?H:W)).appendChild(d); ELS.push([e,d]); } });
 }
 function wordsHTML(text){ return text.split(' ').map((w,j)=>`<span class="w" data-j="${j}">${esc(w)}</span>`).join(' '); }
 function mk(e,i,theme,sty){
