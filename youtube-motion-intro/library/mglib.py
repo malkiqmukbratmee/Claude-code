@@ -555,7 +555,7 @@ def T34_proof_stack(id, t0, t1, imgs, at=None, label=None, label_at=None, role=N
     return [scene(id, t0, t1, E, theme=theme, cam=[[t0, 960, 540, 1.06], [t1, 960, 540, 1.0]], **k)]
 
 
-def T35_gather(id, t0, t1, img, name, role=None, at=None, theme='ember', grade=None, prev=None, w=420, h=525, shift=620):
+def T35_gather(id, t0, t1, img, name, role=None, at=None, theme='ember', grade=None, prev=None, w=420, h=525, shift=840):
     """Ending beat: warm light particles drift, then gather around the main person / object (the 'theme' moment).
     prev = dict(src, x, y, w, h) - the card left on screen by the previous shot, drawn at the same place, so the camera
     simply travels right from it to the new person (continuity, no cut feeling)."""
