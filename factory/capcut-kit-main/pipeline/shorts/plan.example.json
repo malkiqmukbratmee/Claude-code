@@ -1,0 +1,296 @@
+{
+ "videos": {
+  "c1": {
+   "name": "Най-Великите Футболисти На ЦСКА",
+   "src": "src/Най-Великите Футболисти На ЦСКА.mp4",
+   "wav": "/private/tmp/claude-501/-Users-georgiradinovtenev-Desktop-za-edit-capcut-kit-main/0f7d5e7d-4d0b-40ac-a93a-65433ef0a8f9/scratchpad/fut/c1/timeline.wav",
+   "short": "ЦСКА легенди"
+  },
+  "c2": {
+   "name": "Отборите на Бербатов",
+   "src": "src/Отборите на Бербатов.mp4",
+   "wav": "/private/tmp/claude-501/-Users-georgiradinovtenev-Desktop-za-edit-capcut-kit-main/0f7d5e7d-4d0b-40ac-a93a-65433ef0a8f9/scratchpad/fut/c2/timeline.wav",
+   "short": "Бербатов"
+  },
+  "c3": {
+   "name": "Най-Великите Футболисти На Левски",
+   "src": "src/Най-Великите Футболисти На Левски.mp4",
+   "wav": "/private/tmp/claude-501/-Users-georgiradinovtenev-Desktop-za-edit-capcut-kit-main/0f7d5e7d-4d0b-40ac-a93a-65433ef0a8f9/scratchpad/fut/c3/timeline.wav",
+   "short": "Левски легенди"
+  },
+  "v1": {
+   "name": "Под прикритие 4",
+   "src": "src/Под прикритие 4.mp4",
+   "wav": "/private/tmp/claude-501/-Users-georgiradinovtenev-Desktop-za-edit-capcut-kit-main/0f7d5e7d-4d0b-40ac-a93a-65433ef0a8f9/scratchpad/bas/v1/timeline.wav",
+   "short": "Под прикритие"
+  },
+  "v2": {
+   "name": "Любов в игри на волята",
+   "src": "/Users/georgiradinovtenev/Downloads/Любов в игри на волята.mov",
+   "wav": "/private/tmp/claude-501/-Users-georgiradinovtenev-Desktop-za-edit-capcut-kit-main/0f7d5e7d-4d0b-40ac-a93a-65433ef0a8f9/scratchpad/bas/v2/timeline.wav",
+   "short": "Любов в ИНВ",
+   "shift": 0.0475
+  },
+  "v6": {
+   "name": "Игри_на_волята_скандали_този_сезон",
+   "src": "src/Игри_на_волята_скандали_този_сезон.mp4",
+   "wav": "/private/tmp/claude-501/-Users-georgiradinovtenev-Desktop-za-edit-capcut-kit-main/0f7d5e7d-4d0b-40ac-a93a-65433ef0a8f9/scratchpad/bas/v6/timeline.wav",
+   "short": "Скандали ИНВ"
+  },
+  "v7": {
+   "name": "Ергена любов в рая",
+   "src": "/Users/georgiradinovtenev/Downloads/Ергена любов в рая.mov",
+   "wav": "/private/tmp/claude-501/-Users-georgiradinovtenev-Desktop-za-edit-capcut-kit-main/0f7d5e7d-4d0b-40ac-a93a-65433ef0a8f9/scratchpad/bas/v7/timeline.wav",
+   "short": "Ергенът",
+   "shift": 0.0475
+  },
+  "lu": {
+   "name": "Истината за Лудогорец",
+   "src": "src/Истината за Лудогорец.mp4",
+   "wav": "/private/tmp/claude-501/-Users-georgiradinovtenev-Desktop-za-edit-capcut-kit-main/0f7d5e7d-4d0b-40ac-a93a-65433ef0a8f9/scratchpad/ludo/timeline.wav",
+   "short": "Лудогорец"
+  }
+ },
+ "shorts": [
+  [
+   "c1",
+   1,
+   11,
+   "СТОИЧКОВ\n\nПРЕДИ БАРСА"
+  ],
+  [
+   "c1",
+   26,
+   37,
+   "РЕКОРДЪТ НА\n\nПЕТЪР ЖЕКОВ"
+  ],
+  [
+   "c1",
+   52,
+   63,
+   "ВЕЛИКИЯТ\n\nТРИФОН ИВАНОВ"
+  ],
+  [
+   "c1",
+   65,
+   76,
+   "ЕКЗЕКУТОРЪТ\n\nНА ЛИВЪРПУЛ"
+  ],
+  [
+   "c1",
+   91,
+   102,
+   "ЕМИЛ\n\nКОСТАДИНОВ"
+  ],
+  [
+   "c2",
+   1,
+   11,
+   "БЕРБАТОВ\n\nВ ЦСКА"
+  ],
+  [
+   "c2",
+   13,
+   24,
+   "БЕРБАТОВ В\n\nЛЕВЕРКУЗЕН"
+  ],
+  [
+   "c2",
+   26,
+   37,
+   "БЕРБАТОВ\n\nВ ТОТНЪМ"
+  ],
+  [
+   "c2",
+   39,
+   50,
+   "БЕРБАТОВ\n\nВ ЮНАЙТЕД"
+  ],
+  [
+   "c2",
+   52,
+   63,
+   "БЕРБАТОВ\n\nВЪВ ФУЛЪМ"
+  ],
+  [
+   "c3",
+   3,
+   14,
+   "ЛЕГЕНДАТА\n\nГУНДИ"
+  ],
+  [
+   "c3",
+   16,
+   27,
+   "НАСКО\n\nСИРАКОВ"
+  ],
+  [
+   "c3",
+   42,
+   53,
+   "ВРАТАРЯТ\n\nЛЕГЕНДА"
+  ],
+  [
+   "c3",
+   55,
+   66,
+   "КОШМАРЪТ\n\nНА ЦСКА"
+  ],
+  [
+   "c3",
+   94,
+   105,
+   "КАПИТАНЪТ\n\nТОПУЗАКОВ"
+  ],
+  [
+   "v1",
+   11,
+   20,
+   "НОВИЯТ ПОЛИЦАЙ\n\nПОД ПРИКРИТИЕ"
+  ],
+  [
+   "v1",
+   25,
+   36,
+   "ЯВОР\n\nИ МАГИ"
+  ],
+  [
+   "v1",
+   38,
+   49,
+   "ЩЕ УБИЯТ\n\nЛИ МАГИ?"
+  ],
+  [
+   "v1",
+   53,
+   66,
+   "КОРУМПИРАНИ\n\nПОЛИЦАИ"
+  ],
+  [
+   "v1",
+   68,
+   80,
+   "НИЯ\n\nДЖАРОВА"
+  ],
+  [
+   "v2",
+   8,
+   19,
+   "ЦЕЦО\n\nИ ВИКТОРИЯ"
+  ],
+  [
+   "v2",
+   47,
+   58,
+   "МИРЕЛА\n\nИ ВАЛЕРИ"
+  ],
+  [
+   "v2",
+   60,
+   71,
+   "МАРИО\n\nИ ЮЛИЯ"
+  ],
+  [
+   "v2",
+   73,
+   84,
+   "АЛЕКСАНДРА\n\nИ ГЕОРГИ"
+  ],
+  [
+   "v2",
+   99,
+   109,
+   "ЕЛИЦА\n\nИ АЛЕКСА"
+  ],
+  [
+   "v6",
+   1,
+   12,
+   "ПРОВАЛЪТ НА\n\nБЛИЗНАЦИТЕ"
+  ],
+  [
+   "v6",
+   26,
+   37,
+   "ЖАНИ\n\nСРЕЩУ ИВАН"
+  ],
+  [
+   "v6",
+   52,
+   63,
+   "КАК ОТПАДНА\n\nЖАНИ"
+  ],
+  [
+   "v6",
+   65,
+   75,
+   "ГЛАСЪТ НА\n\nКОНСТАНТИНА"
+  ],
+  [
+   "v6",
+   77,
+   87,
+   "САБОТАЖ\n\nВ КАНАРИТЕ?"
+  ],
+  [
+   "v7",
+   7,
+   19,
+   "КРАСИМИР\n\nТОМОВ"
+  ],
+  [
+   "v7",
+   37,
+   48,
+   "ЦВЕТА\n\nИ ДУХОВЕТЕ"
+  ],
+  [
+   "v7",
+   50,
+   62,
+   "СВЕТОМИР\n\nЦЕЦО"
+  ],
+  [
+   "v7",
+   89,
+   99,
+   "ГАБРИЕЛА\n\nЛЮБОВНИЯТ МЕНТОР"
+  ],
+  [
+   "v7",
+   101,
+   112,
+   "ВАСКА\n\nИ КРАСИ"
+  ],
+  [
+   "lu",
+   21,
+   30,
+   "КАК СЕ РОДИ\n\nЛУДОГОРЕЦ"
+  ],
+  [
+   "lu",
+   32,
+   41,
+   "ПЪРВАТА\n\nТИТЛА"
+  ],
+  [
+   "lu",
+   55,
+   63,
+   "ПОБЕДАТА\n\nНАД ЛАЦИО"
+  ],
+  [
+   "lu",
+   66,
+   75,
+   "ЧУДОТО\n\nНА МОЦИ"
+  ],
+  [
+   "lu",
+   77,
+   86,
+   "СРЕЩУ\n\nГИГАНТИТЕ"
+  ]
+ ]
+}

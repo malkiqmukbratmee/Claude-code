@@ -1,0 +1,12 @@
+# Stage C: description, shorts, upload plans (one fresh agent, sonnet)
+
+Your brief gives: project folder, channel, category, export prefix, Notion title, publish date, thumbnail Drive id, short-draft prefix. Read `stage_A.txt` and `stage_B.txt`, then `capcut-kit-main/AGENT-CORE.md`, `AGENT-NIGHT.md` (channel rules) and `AGENT-BRIEF.md` steps 3–5 only. Chalga (Константин Игнатов) has NO shorts: skip steps 2 and the shorts plan.
+
+1. `desc_long.txt` from `script.txt`: keyword-rich summary (only what the voice says, neutral), chapters from the `card` rows in `plan_build.json` (first `0:00 Увод`, m:ss), `Абонирайте се за повече видеа!`, 4–5 hashtags, no dashes of any kind. Check: `uv run python "C:/Users/Ink/Desktop/za edit/Claude-code/youtube-cloud/check_description.py" desc_long.txt --duration <max end in plan_build.json>` until it passes.
+2. `shorts.json`: 5 self-contained parts of 45–60 s on the cut timeline, from a heading to a concluding sentence, no subscribe line; names `<short prefix> шорт N`; titles ALL CAPS, two lines with a blank line between. Pattern: `projects/NaiKarani/shorts.json` (read only that file).
+3. `plan_long.json` (one item) and `plan_shorts.json` (five items). Pattern: `projects/NaiKarani/plan_long.json` and `plan_shorts.json` (read only those). Long title = Notion title in ALL CAPS; export `C:/Users/Ink/Downloads/01 Готови видеа/<PREFIX> - <TITLE CAPS>.mp4`; shorts exported as `<PREFIX> - <short prefix> шорт N.mp4`; slots D+0 17:30, D+0 20:00, D+1 12:00, D+1 16:00, D+2 12:00; `notion_kacvane` "<date> 17:00"; `notion_tumb` = `https://drive.google.com/file/d/<thumb id>/view?usp=sharing`; thumbnail `thumb.png` (over 2 MB → `ffmpeg -i thumb.png -q:v 3 thumb.jpg`; not an image → leave empty and say so); `local` lists project folder, voice, thumb and exports.
+4. Dry run from the project folder with `PYTHONUTF8=1`: `uv run --with google-api-python-client --with google-auth --with cryptography==51.0.0 python "C:/Users/Ink/Desktop/za edit/Claude-code/youtube-cloud/yt_upload.py" upload plan_long.json --dry-run` (and plan_shorts.json). A missing export mp4 is expected at this stage; fix everything else. Never run without `--dry-run`.
+
+Do not touch CapCut, Notion or photos. End: write `stage_C.txt` (max 8 lines) and report the same text.
+
+Hyphens inside words (по-често, по-евтини, Пеевски-Доган) are correct Bulgarian and allowed; only the dashes —, – and -- are forbidden. Never write "по често" for "по-често". Never put quote marks („“) around the title string.

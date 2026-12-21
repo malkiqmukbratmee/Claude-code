@@ -1,0 +1,9 @@
+# Football video agent: before AGENT-BRIEF
+
+For the „Виктор Терзиев“ (БГ ФУТБОЛ) channel there is no Google Doc script; build it from the voice.
+
+0. Wait until `<project>/transcript/chunk.log` has a line starting with `words ` (whisper runs one voice at a time). If the whisper job is in the queue, `python $ZAEDIT_DIR/factory-lean/jobq.py wait <name> --timeout 7200` (one background call) replaces any `until … sleep` loop. The log can contain binary bytes: always `grep -a`.
+1. Read the utterances in `transcript/chunk.log`. Write `script.txt`: the clean intro, then `N. Заглавие` per section, sentences with proper punctuation in what the speaker says (final take only). Football names spelled correctly (clubs, players, coaches, competitions).
+2. Write `script_tags.txt` in the format of `projects/Ep5/script_tags.txt` from that script: `# 0 Увод`, `# N Заглавие` with the heading sentence first and untagged, tags `[query|n]` about one photo per 1.6 s (Georgi, 11.11.2026: a new shot every 1–2 s, mostly people: the players, coaches and presidents named); the „абонир“ sentence untagged. Queries: full names + club + era, matches by year and opponent ("Левски Барселона 1995"), stadiums by name. Run `find_photos.py script_tags.txt --out photos --suffix футбол` (background if long), then review sheets and fix (`photo_fix.py`, `photo_list.py`) before going on.
+3. Then continue with `AGENT-BRIEF.md` steps 1 to 5 (cut, photos at length, timeline review twice: second pass strict, any doubt means replace; no white-only screen while speech continues; description; shorts; plans). Channel is `Виктор Терзиев`, category 17 (Sports), prefix of export files `БГ ФУТБОЛ - `.
+Identity: a photo of a player or coach must show that person, confirmed by the source page title; other people with the same name, other eras or a teammate in front are wrong. Match photos must be of that match or that club in that era.
